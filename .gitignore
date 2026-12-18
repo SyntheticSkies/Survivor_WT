@@ -1,0 +1,24 @@
+# Godot 4 – generierter Cache und Importe
+.godot/
+/android/
+
+# Exporte / Builds
+/build/
+/export/
+*.translation
+
+# Lokale Export-Einstellungen (koennen Signing-Daten enthalten)
+export_credentials.cfg
+
+# Mono / C# (falls spaeter genutzt)
+.mono/
+data_*/
+mono_crash.*.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json

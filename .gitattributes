@@ -1,0 +1,14 @@
+# Textdateien einheitlich mit LF (Godot schreibt LF)
+* text=auto eol=lf
+
+# Binaere Assets nie anfassen
+*.png    binary
+*.jpg    binary
+*.webp   binary
+*.ase    binary
+*.aseprite binary
+*.wav    binary
+*.ogg    binary
+*.mp3    binary
+*.ttf    binary
+*.otf    binary

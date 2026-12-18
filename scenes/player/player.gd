@@ -9,6 +9,10 @@ signal died
 
 const MAX_POWERS := 6
 const RADIUS := 6.0
+## How far the sprite reaches above the body origin; keeps the head out of the HUD strip.
+const SPRITE_TOP := 24.0
+const BOB_HEIGHT := 1.0
+const BOB_SPEED := 14.0
 
 @export var move_speed := 90.0
 @export var max_health := 30.0
@@ -22,9 +26,11 @@ var aim_mode := Targeting.Mode.NEAREST
 var facing := Vector2.RIGHT
 var is_dead := false
 var _iframes := 0.0
+var _walk_time := 0.0
 
 @onready var _hurtbox: Area2D = $Hurtbox
 @onready var _powers: Node2D = $Powers
+@onready var _sprite: Sprite2D = $Sprite
 
 
 func _ready() -> void:
@@ -41,6 +47,7 @@ func _physics_process(delta: float) -> void:
 	velocity = dir * move_speed
 	move_and_slide()
 	global_position = Arena.clamp_point(global_position, RADIUS)
+	global_position.y = maxf(global_position.y, Arena.RECT.position.y + SPRITE_TOP)
 
 	_iframes = maxf(_iframes - delta, 0.0)
 	if _iframes == 0.0:
@@ -48,7 +55,18 @@ func _physics_process(delta: float) -> void:
 			if body is Enemy and not body.is_dying:
 				take_damage(body.contact_damage)
 				break
-	queue_redraw()
+	_update_sprite(dir, delta)
+
+
+func _update_sprite(dir: Vector2, delta: float) -> void:
+	# The sprite is drawn facing left; flip it when walking right.
+	if dir.x != 0.0:
+		_sprite.flip_h = dir.x > 0.0
+	# Small hop while walking, rounded to whole pixels to stay crisp.
+	_walk_time = _walk_time + delta if dir != Vector2.ZERO else 0.0
+	_sprite.position.y = -roundf(absf(sin(_walk_time * BOB_SPEED)) * BOB_HEIGHT)
+	# Blink while invulnerable.
+	_sprite.visible = not (_iframes > 0.0 and int(_iframes * 20.0) % 2 == 0)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -128,13 +146,6 @@ func apply_stat_bonus(stat: String, amount: float) -> void:
 
 
 func _draw() -> void:
-	# Placeholder hedgehog: spiky brown back, light face pointing in facing direction.
-	if _iframes > 0.0 and int(_iframes * 20.0) % 2 == 0:
-		return
-	var spikes := PackedVector2Array()
-	for i in 16:
-		var a := TAU * i / 16.0
-		spikes.append(Vector2.from_angle(a) * (RADIUS + (2.0 if i % 2 == 0 else 0.0)))
-	draw_colored_polygon(spikes, Color("6b4a2f"))
-	draw_circle(facing * 2.5, 3.5, Color("f2d3ab"))
-	draw_circle(facing * 5.0, 1.0, Color("2b1d14"))
+	# Soft shadow under the feet (drawn behind the sprite, which is a child node).
+	draw_set_transform(Vector2(0, 6), 0.0, Vector2(1.0, 0.4))
+	draw_circle(Vector2.ZERO, 9.0, Color(0, 0, 0, 0.25))

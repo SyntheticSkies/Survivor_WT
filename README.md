@@ -39,6 +39,14 @@ tools/run_tests.sh        # needs `godot` on PATH, or GODOT=/path/to/godot
 
 The script fails on any check failure **and** on any `SCRIPT ERROR` in Godot's output.
 
+## Sprites
+
+1. Draw in Aseprite at 1× and save the `.aseprite` file under `assets/sprites/<group>/` (e.g. `assets/sprites/player/kirpi.aseprite`).
+2. Run `tools/export_sprites.sh` – exports every `.aseprite` to a PNG sheet + JSON next to it.
+3. Godot picks up the PNG automatically (switch to the editor window).
+
+Conventions: characters face **left** (the game flips them), feet at the bottom centre of the canvas, animations as Aseprite tags.
+
 ## Technical notes
 
 | | |

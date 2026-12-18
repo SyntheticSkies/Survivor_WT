@@ -2,8 +2,8 @@ class_name Hud
 extends Control
 ## Top bar: health, XP/level, wave + timer, aim mode. Built in code for the prototype.
 
-var _health_bar: ProgressBar
-var _xp_bar: ProgressBar
+var _health_bar: PixelBar
+var _xp_bar: PixelBar
 var _level_label: Label
 var _wave_label: Label
 var _aim_label: Label
@@ -19,17 +19,12 @@ func _ready() -> void:
 	_aim_label = _label(Vector2(370, 1), "")
 
 
-func _bar(pos: Vector2, size_: Vector2, color: Color) -> ProgressBar:
-	var bar := ProgressBar.new()
+func _bar(pos: Vector2, size_: Vector2, color: Color) -> PixelBar:
+	var bar := PixelBar.new()
 	bar.position = pos
 	bar.size = size_
-	bar.show_percentage = false
-	var fill := StyleBoxFlat.new()
-	fill.bg_color = color
-	var bg := StyleBoxFlat.new()
-	bg.bg_color = Color(0, 0, 0, 0.5)
-	bar.add_theme_stylebox_override("fill", fill)
-	bar.add_theme_stylebox_override("background", bg)
+	bar.fill_color = color
+	bar.mouse_filter = MOUSE_FILTER_IGNORE
 	add_child(bar)
 	return bar
 

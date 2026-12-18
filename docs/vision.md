@@ -41,8 +41,8 @@ Wellenende: restliche XP wird eingesammelt
 | Bosse | Elite-Gegner zwischendurch und Endboss |
 | Beute | XP mit verbesserbarem Sammelradius, Auto-Sammeln am Wellenende, Heiltränke, Truhen |
 | Arena | Eine Arena, keine Hindernisse; gesamter Bildschirm, kein Scrolling |
-| Auflösung | 480×270, ganzzahlig skaliert |
-| Grafik | Schräge Draufsicht, eher steiler à la Cult of the Lamb. Figuren 24×24, normale Gegner 16×16. Eigene Pixel-Art in Aseprite. Etwas größere Palette, damit 9 Elemente unterscheidbar bleiben |
+| Auflösung | 640×360, ganzzahlig skaliert (×3 = 1080p) |
+| Grafik | Schräge Draufsicht, eher steiler à la Cult of the Lamb. Figuren 32×32, normale Gegner ca. 24×24. Eigene Pixel-Art in Aseprite. Etwas größere Palette, damit 9 Elemente unterscheidbar bleiben |
 | Ton | Cozy, märchenhaft. Spielfiguren sind Igel |
 | Audio | Zunächst freie Platzhalter |
 | Sprache | Spiel und Code auf Englisch; Deutsch später möglich |
@@ -50,7 +50,7 @@ Wellenende: restliche XP wird eingesammelt
 ## Offene Fragen
 
 - **Mini-Challenges** zwischen den Gegnern für Bonus-XP/Tränke – Form und Häufigkeit?
-- **Auflösung und Sprite-Größe:** wird mit den ersten Sprites entschieden (Ziel: scharf auf 1080p).
+- **UI-Grafiken:** HP-Balken 96×10, XP-Balken 128×6 (Ebenen under/progress/over) – in Arbeit.
 - **Shop:** Was wird gekauft (passive Gegenstände, Kräfte, Tränke)? Welche Währung (Gold, Seelen …)?
 - **Spezialisierungen:** pro Kraft 2–4 Optionen – wer entwirft die erste Liste?
 - **Mönch:** Welche Kräfte und Elemente gehören zum Kern der Klasse? (Prototyp: Chi Bolt/Licht, Wind Ward/Wind, Thunder Palm/Blitz)

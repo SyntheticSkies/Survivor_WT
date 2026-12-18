@@ -7,8 +7,8 @@ var _failures := 0
 
 
 func _initialize() -> void:
-	_expect_setting("display/window/size/viewport_width", 480)
-	_expect_setting("display/window/size/viewport_height", 270)
+	_expect_setting("display/window/size/viewport_width", 640)
+	_expect_setting("display/window/size/viewport_height", 360)
 	_expect_setting("display/window/stretch/mode", "viewport")
 	_expect_setting("display/window/stretch/scale_mode", "integer")
 	_expect_setting("rendering/textures/canvas_textures/default_texture_filter", 0)

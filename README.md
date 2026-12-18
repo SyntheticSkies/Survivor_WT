@@ -51,7 +51,7 @@ Conventions: characters face **left** (the game flips them), feet at the bottom 
 
 | | |
 |---|---|
-| Internal resolution | 480 × 270 (16:9), integer-scaled (window 1440 × 810) |
+| Internal resolution | 640 × 360 (16:9), integer-scaled: ×2 = 720p window, ×3 = 1080p, ×6 = 4K |
 | Arena | the whole screen, no camera movement; top strip is HUD (`Arena.RECT`) |
 | Texture filter | nearest (pixel-sharp) |
 | Renderer | Compatibility (OpenGL) – lightweight, web export possible |

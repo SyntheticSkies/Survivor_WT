@@ -12,9 +12,9 @@ const ENEMIES := {
 }
 ## Spawn distance from the player (min, max) per enemy type.
 const SPAWN_DISTANCE := {
-	"melee": Vector2(50, 110),
-	"ranged": Vector2(150, 260),
-	"charger": Vector2(110, 180),
+	"melee": Vector2(60, 140),
+	"ranged": Vector2(200, 340),
+	"charger": Vector2(140, 240),
 }
 
 @export var enemies_parent: Node2D

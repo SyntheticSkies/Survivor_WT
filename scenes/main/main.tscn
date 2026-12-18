@@ -18,7 +18,7 @@ script = ExtResource("2_arena")
 [node name="Enemies" type="Node2D" parent="."]
 
 [node name="Player" parent="." instance=ExtResource("3_player")]
-position = Vector2(240, 141)
+position = Vector2(320, 186)
 
 [node name="Projectiles" type="Node2D" parent="." groups=["projectiles"]]
 

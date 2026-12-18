@@ -3,7 +3,7 @@ extends Node2D
 ## The static playfield. The whole screen is the level, there is no camera movement.
 ## The top strip is reserved for the HUD.
 
-const RECT := Rect2(8, 20, 464, 242)
+const RECT := Rect2(8, 20, 624, 332)
 
 
 ## Keeps a circle of the given radius inside the arena.

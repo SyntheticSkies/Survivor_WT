@@ -12,11 +12,11 @@ var _aim_label: Label
 func _ready() -> void:
 	set_anchors_preset(PRESET_FULL_RECT)
 	mouse_filter = MOUSE_FILTER_IGNORE
-	_health_bar = _bar(Vector2(8, 4), Vector2(90, 8), Color("e05050"))
-	_level_label = _label(Vector2(104, 1), "Lv 1")
-	_xp_bar = _bar(Vector2(140, 4), Vector2(120, 8), Color("7cf0ff"))
-	_wave_label = _label(Vector2(270, 1), "")
-	_aim_label = _label(Vector2(370, 1), "")
+	_health_bar = _bar(Vector2(8, 5), Vector2(96, 10), Color("e05050"))
+	_level_label = _label(Vector2(112, 3), "Lv 1")
+	_xp_bar = _bar(Vector2(144, 7), Vector2(128, 6), Color("7cf0ff"))
+	_wave_label = _label(Vector2(290, 3), "")
+	_aim_label = _label(Vector2(510, 3), "")
 
 
 func _bar(pos: Vector2, size_: Vector2, color: Color) -> PixelBar:

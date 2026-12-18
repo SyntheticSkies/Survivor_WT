@@ -47,6 +47,7 @@ func _ready() -> void:
 	hud.set_xp(Run.xp, Run.xp_to_next())
 	hud.set_aim_mode(player.aim_mode)
 
+	player.global_position = Arena.RECT.get_center()
 	player.add_power(STARTING_SKILL)
 	_start_wave(1)
 

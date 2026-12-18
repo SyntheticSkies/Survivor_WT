@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/skill_data.gd" id="1_skill"]
+[ext_resource type="PackedScene" path="res://scenes/powers/chi_bolt.tscn" id="2_scene"]
+
+[resource]
+script = ExtResource("1_skill")
+id = &"chi_bolt"
+display_name = "Chi Bolt"
+description = "Fires bolts of focused chi at your target."
+element = 6
+power_scene = ExtResource("2_scene")
+max_level = 5
+base_stats = {"cooldown": 0.9, "damage": 6.0, "pierce": 0.0, "projectiles": 1.0, "range": 180.0, "speed": 220.0}
+per_level = {"cooldown": -0.08, "damage": 2.0, "pierce": 0.25, "projectiles": 0.5}

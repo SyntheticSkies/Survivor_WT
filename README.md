@@ -1,46 +1,76 @@
 # Survivor WT
 
-Ein Survivorlike in 16-Bit-Optik, gebaut mit **Godot 4.8** (GDScript).
+A cozy fairy-tale survivorlike in 16-bit style: a little hedgehog monk fights waves of monsters with elemental powers. Built with **Godot 4.8** (GDScript).
 
-## Voraussetzungen
+Design: see [docs/vision.md](docs/vision.md) (German).
 
-- [Godot 4.8](https://godotengine.org/) (Standard-Version, nicht .NET)
-- Optional: VS Code mit der Extension *godot-tools* (wird im Workspace empfohlen)
+## Requirements
 
-## Starten
+- [Godot 4.8](https://godotengine.org/) (standard build, not .NET)
+- Optional: VS Code with the *godot-tools* extension (recommended in the workspace)
+- Optional: Aseprite for sprites
 
-Godot-Editor öffnen → *Import* → `project.godot` wählen → **F5**.
+## Run
 
-Oder per Kommandozeile:
-
-```sh
-godot --path .            # Spiel starten
-godot --path . --editor   # Editor öffnen
-```
-
-## Projekt prüfen
+Open the project in the Godot editor and press **F5**, or:
 
 ```sh
-godot --headless --path . -s res://tools/check_project.gd
+godot --path .            # play
+godot --path . --editor   # open the editor
 ```
 
-Prüft Auflösung, Pixel-Art-Einstellungen, Input-Map und Hauptszene. Exit-Code 0 = ok.
+## Controls
 
-## Technische Eckdaten
+| Action | Keyboard / Mouse | Gamepad |
+|---|---|---|
+| Move | WASD / arrow keys | left stick / D-pad |
+| Cycle aim mode (auto nearest → auto strongest → mouse) | Q | Y |
+| Pause | Esc | Start |
+| Menus | mouse / Enter | A |
+
+## Tests
+
+```sh
+tools/run_tests.sh        # needs `godot` on PATH, or GODOT=/path/to/godot
+```
+
+- `tools/check_project.gd` – resolution, pixel settings, input map, main scene, skill data
+- `tools/sim_test.gd` – headless gameplay simulation of the first two waves (spawns, kills, XP, level-up, wave end)
+
+The script fails on any check failure **and** on any `SCRIPT ERROR` in Godot's output.
+
+## Technical notes
 
 | | |
 |---|---|
-| Interne Auflösung | 384 × 216 (16:9), Integer-Scaling auf 1536 × 864 Fenster |
-| Texturfilter | Nearest (pixelscharf) |
-| Renderer | Compatibility (OpenGL) – leichtgewichtig, Web-Export möglich |
-| Steuerung | WASD / Pfeiltasten / Gamepad (Stick + D-Pad), Pause: Esc / Start |
+| Internal resolution | 480 × 270 (16:9), integer-scaled (window 1440 × 810) |
+| Arena | the whole screen, no camera movement; top strip is HUD (`Arena.RECT`) |
+| Texture filter | nearest (pixel-sharp) |
+| Renderer | Compatibility (OpenGL) – lightweight, web export possible |
+| Physics layers | 2 player, 3 enemies, 4 player projectiles, 5 enemy projectiles |
 
-## Ordnerstruktur
+## Project layout
 
 ```
-assets/      Grafiken, Sounds, Fonts (Rohmaterial)
-scenes/      Szenen nach Feature, Szene + Skript liegen zusammen (z. B. scenes/player/)
-tools/       Hilfs- und Prüfskripte, nicht Teil des Spiels
+assets/            sprites, audio, fonts (raw material)
+data/skills/       one SkillData .tres per power – tweak numbers in the inspector
+docs/              design documents
+scenes/            scenes by feature; scene + script live together
+  main/            game scene, game flow, wave director
+  player/          the hedgehog
+  enemies/         enemy base class + types, spawn marker
+  powers/          Power base class + one script per power
+  combat/          projectiles, effects
+  pickups/         XP gems
+  ui/              HUD, modal choice screen
+scripts/           shared code: Run autoload, Arena, Targeting, SkillData, UpgradePool
+tools/             test and helper scripts, not part of the game
 ```
 
-`.uid`- und `.import`-Dateien gehören ins Repo, `.godot/` (Cache) nicht.
+`.uid` and `.import` files belong in the repo, `.godot/` (cache) does not.
+
+## Adding a power
+
+1. Create `scenes/powers/<name>.gd` extending `Power` (read values with `stat("damage")`) and a scene with that script.
+2. Create `data/skills/<name>.tres` (*New Resource → SkillData*), set `power_scene`, `base_stats`, `per_level`.
+3. Add it to the `skills` list in `scenes/main/main.gd`.

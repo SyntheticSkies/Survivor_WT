@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/skill_data.gd" id="1_skill"]
+[ext_resource type="PackedScene" path="res://scenes/powers/wind_ward.tscn" id="2_scene"]
+
+[resource]
+script = ExtResource("1_skill")
+id = &"wind_ward"
+display_name = "Wind Ward"
+description = "A ring of wind that hurts and pushes back nearby enemies."
+element = 2
+power_scene = ExtResource("2_scene")
+max_level = 5
+base_stats = {"cooldown": 0.6, "damage": 3.0, "knockback": 80.0, "radius": 26.0}
+per_level = {"damage": 1.5, "radius": 4.0}

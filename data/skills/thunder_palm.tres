@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/skill_data.gd" id="1_skill"]
+[ext_resource type="PackedScene" path="res://scenes/powers/thunder_palm.tscn" id="2_scene"]
+
+[resource]
+script = ExtResource("1_skill")
+id = &"thunder_palm"
+display_name = "Thunder Palm"
+description = "Calls lightning down on random enemies nearby."
+element = 3
+power_scene = ExtResource("2_scene")
+max_level = 5
+base_stats = {"cooldown": 1.8, "damage": 10.0, "range": 140.0, "strikes": 1.0}
+per_level = {"cooldown": -0.15, "damage": 3.0, "strikes": 0.5}

@@ -2,8 +2,10 @@ class_name Hud
 extends Control
 ## Top bar: health, XP/level, wave + timer, aim mode. Built in code for the prototype.
 
-var _health_bar: PixelBar
-var _xp_bar: PixelBar
+const SPRITES := "res://assets/sprites/bars/"
+
+var _health_bar: SpriteBar
+var _xp_bar: SpriteBar
 var _level_label: Label
 var _wave_label: Label
 var _aim_label: Label
@@ -12,21 +14,29 @@ var _aim_label: Label
 func _ready() -> void:
 	set_anchors_preset(PRESET_FULL_RECT)
 	mouse_filter = MOUSE_FILTER_IGNORE
-	_health_bar = _bar(Vector2(8, 5), Vector2(96, 10), Color("e05050"))
-	_level_label = _label(Vector2(112, 3), "Lv 1")
-	_xp_bar = _bar(Vector2(144, 7), Vector2(128, 6), Color("7cf0ff"))
-	_wave_label = _label(Vector2(290, 3), "")
+	_icon(Vector2(6, 5), "HP_Symbol")
+	_health_bar = _bar(Vector2(18, 5), "HP_bar")
+	_level_label = _label(Vector2(120, 3), "Lv 1")
+	_icon(Vector2(148, 5), "XP_Symbol")
+	_xp_bar = _bar(Vector2(159, 7), "XP_Bar")
+	_wave_label = _label(Vector2(300, 3), "")
 	_aim_label = _label(Vector2(510, 3), "")
 
 
-func _bar(pos: Vector2, size_: Vector2, color: Color) -> PixelBar:
-	var bar := PixelBar.new()
-	bar.position = pos
-	bar.size = size_
-	bar.fill_color = color
-	bar.mouse_filter = MOUSE_FILTER_IGNORE
+func _bar(pos: Vector2, sprite: String) -> SpriteBar:
+	var bar := SpriteBar.new()
 	add_child(bar)
+	bar.setup(SPRITES + sprite)
+	bar.position = pos
 	return bar
+
+
+func _icon(pos: Vector2, sprite: String) -> void:
+	var icon := TextureRect.new()
+	icon.texture = load(SPRITES + sprite + ".png")
+	icon.position = pos
+	icon.mouse_filter = MOUSE_FILTER_IGNORE
+	add_child(icon)
 
 
 func _label(pos: Vector2, text: String) -> Label:
@@ -38,13 +48,11 @@ func _label(pos: Vector2, text: String) -> Label:
 
 
 func set_health(current: float, maximum: float) -> void:
-	_health_bar.max_value = maximum
-	_health_bar.value = current
+	_health_bar.set_values(current, maximum)
 
 
 func set_xp(xp: int, xp_to_next: int) -> void:
-	_xp_bar.max_value = xp_to_next
-	_xp_bar.value = xp
+	_xp_bar.set_values(xp, xp_to_next)
 	_level_label.text = "Lv %d" % Run.level
 
 

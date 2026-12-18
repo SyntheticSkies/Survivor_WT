@@ -128,8 +128,14 @@ func _show_wave_end() -> void:
 		screen.open("Victory!", _run_summary(), ["Play again"])
 		return
 	phase = Phase.WAVE_END
-	screen.open("Wave %d cleared" % Run.wave, "The shop will appear here (milestone 2).",
-			["Start wave %d" % (Run.wave + 1)])
+	if Run.wave % Run.SHOP_EVERY_N_WAVES == 0:
+		screen.open("Wave %d cleared" % Run.wave, "The shop will appear here (milestone 2).",
+				["Start wave %d" % (Run.wave + 1)])
+	else:
+		hud.show_banner("Wave %d cleared!" % Run.wave, Run.BREAK_BETWEEN_WAVES)
+		await get_tree().create_timer(Run.BREAK_BETWEEN_WAVES, false).timeout
+		if phase == Phase.WAVE_END:
+			_start_wave(Run.wave + 1)
 
 
 func _on_player_died() -> void:

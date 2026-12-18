@@ -6,6 +6,9 @@ signal xp_changed(xp: int, xp_to_next: int)
 signal level_gained(level: int)
 
 const WAVE_COUNT := 5
+## The shop opens after every N-th wave; other waves end with a short break.
+const SHOP_EVERY_N_WAVES := 3
+const BREAK_BETWEEN_WAVES := 2.0
 
 var level := 1
 var xp := 0
@@ -23,9 +26,12 @@ func reset() -> void:
 	xp_changed.emit(xp, xp_to_next())
 
 
-## XP needed to go from the current level to the next one. Tuning placeholder.
+## XP needed to go from the current level to the next one.
+## Quadratic curve: cheap early level-ups, each further one costs noticeably more.
+## Lv1->2: 3, ->3: 6, ->4: 11, ->5: 18, ->6: 27, ->7: 38, ->8: 51 ...
 func xp_to_next() -> int:
-	return 5 + (level - 1) * 4
+	var n := level - 1
+	return 3 + 2 * n + n * n
 
 
 func add_xp(amount: int) -> void:

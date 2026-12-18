@@ -35,12 +35,26 @@ func stop() -> void:
 	running = false
 
 
+## Enemy pressure in the first wave, relative to the base curve (0.8 = 20% fewer spawns).
+const EARLY_PRESSURE := 0.8
+## Wave from which the full pressure applies; in between it ramps up linearly.
+const FULL_PRESSURE_WAVE := 5
+
+
 static func wave_duration(wave: int) -> float:
 	return 20.0 + 5.0 * (wave - 1)
 
 
+## Multiplier on the spawn rate: EARLY_PRESSURE in wave 1, 1.0 from FULL_PRESSURE_WAVE on.
+static func pressure(wave: int) -> float:
+	var t := clampf(float(wave - 1) / (FULL_PRESSURE_WAVE - 1), 0.0, 1.0)
+	return lerpf(EARLY_PRESSURE, 1.0, t)
+
+
+## Seconds between spawn groups. Base curve shrinks each wave; lower pressure = longer gaps.
 static func spawn_interval(wave: int) -> float:
-	return maxf(1.4 - 0.18 * (wave - 1), 0.45)
+	var base := maxf(1.4 - 0.18 * (wave - 1), 0.45)
+	return base / pressure(wave)
 
 
 static func health_multiplier(wave: int) -> float:

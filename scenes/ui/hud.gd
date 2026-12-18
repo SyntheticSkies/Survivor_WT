@@ -57,5 +57,20 @@ func set_wave(wave: int, time_left: float) -> void:
 	_wave_label.text = "Wave %d/%d  %ds" % [wave, Run.WAVE_COUNT, ceili(time_left)]
 
 
+## Big centered text that fades out after `duration` seconds.
+func show_banner(text: String, duration: float) -> void:
+	var banner := Label.new()
+	banner.text = text
+	banner.add_theme_font_size_override("font_size", 16)
+	banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	banner.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	banner.set_anchors_preset(PRESET_FULL_RECT)
+	add_child(banner)
+	var tween := banner.create_tween()
+	tween.tween_interval(duration * 0.7)
+	tween.tween_property(banner, "modulate:a", 0.0, duration * 0.3)
+	tween.tween_callback(banner.queue_free)
+
+
 func set_aim_mode(mode: Targeting.Mode) -> void:
 	_aim_label.text = "[Q] " + Targeting.MODE_NAMES[mode]

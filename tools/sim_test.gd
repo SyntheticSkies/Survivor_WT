@@ -60,8 +60,14 @@ func _finish() -> void:
 	_check(_run.enemies_killed > 0, "powers killed enemies")
 	_check(_run.level > 1, "player gained levels from XP")
 	_check(_level_ups_taken > 0, "level-up screen offered choices")
-	_check(_wave_end_seen, "wave end screen shown after wave 1")
-	_check(_run.wave == 2, "second wave started")
+	_check(not _wave_end_seen, "no shop screen after wave 1 (shop every %d waves)" % _run.SHOP_EVERY_N_WAVES)
+	_check(_run.wave == 2, "second wave started automatically after the break")
+	# Tuning curves (script looked up at runtime: referencing WaveDirector directly would
+	# pull the Run autoload into this script's compilation, which fails for -s scripts)
+	var _wd: Script = _main.wave_director.get_script()
+	_check(is_equal_approx(_wd.pressure(1), 0.8), "wave 1 pressure is 80 percent")
+	_check(is_equal_approx(_wd.pressure(_wd.FULL_PRESSURE_WAVE), 1.0), "full pressure from wave %d" % _wd.FULL_PRESSURE_WAVE)
+	_check(_wd.spawn_interval(1) > _wd.spawn_interval(2), "spawns get faster each wave")
 	print("\n%s" % ("ALL CHECKS PASSED" if _failures == 0 else "%d CHECK(S) FAILED" % _failures))
 	# Exit code is set via quit(); returning true from _process ends the loop.
 	quit(1 if _failures > 0 else 0)

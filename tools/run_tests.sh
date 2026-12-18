@@ -10,10 +10,11 @@ run() {
   local name="$1"; shift
   echo "=== $name"
   local out
-  out="$("$GODOT" --headless --path . "$@" 2>&1)"
+  out="$(timeout 120 "$GODOT" --headless --path . "$@" 2>&1)"
   local code=$?
   echo "$out" | grep -vE '^Godot Engine|^$'
-  if [ $code -ne 0 ]; then echo ">>> $name: exit code $code"; status=1; fi
+  if [ $code -eq 124 ]; then echo ">>> $name: TIMEOUT (script probably failed to load and the game ran instead)"; status=1
+  elif [ $code -ne 0 ]; then echo ">>> $name: exit code $code"; status=1; fi
   if echo "$out" | grep -qE 'SCRIPT ERROR|^ERROR'; then echo ">>> $name: errors in output"; status=1; fi
 }
 

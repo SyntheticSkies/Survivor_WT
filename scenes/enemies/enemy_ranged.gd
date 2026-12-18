@@ -6,7 +6,7 @@ const PROJECTILE := preload("res://scenes/combat/projectile.tscn")
 @export var preferred_distance := 120.0
 @export var fire_range := 220.0
 @export var fire_interval := 2.4
-@export var projectile_speed := 70.0
+@export var projectile_speed := 56.0
 @export var projectile_damage := 4.0
 
 var _cooldown := 1.2

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/skill_data.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+id = &"hog_wild"
+display_name = "Hog Wild"
+description = "Go hog wild! Move faster."
+kind = 1
+element = 2
+max_level = 5
+base_stats = {"move_speed": 0.12}
+per_level = {"move_speed": 0.08}

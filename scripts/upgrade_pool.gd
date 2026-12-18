@@ -8,21 +8,21 @@ class_name UpgradePool
 
 const STAT_UPGRADES := [
 	{ "stat": "max_health", "amount": 5.0, "title": "Thick Quills", "text": "max health +5" },
-	{ "stat": "move_speed", "amount": 0.08, "title": "Swift Paws", "text": "move speed +8%" },
 	{ "stat": "pickup_radius", "amount": 0.25, "title": "Curious Nose", "text": "pickup radius +25%" },
 ]
 
 
 static func roll(player: Player, skills: Array[SkillData], count: int) -> Array[Dictionary]:
 	var options: Array[Dictionary] = []
-	var owned := player.get_powers()
+
 	for skill in skills:
 		var power := player.get_power(skill.id)
 		if power == null:
-			if owned.size() < Player.MAX_POWERS:
+			if player.has_free_slot(skill.kind):
 				options.append({
 					"kind": "new_power", "skill": skill,
-					"title": "NEW: %s" % skill.display_name, "text": skill.description,
+					"title": ("NEW: %s" if skill.kind == SkillData.Kind.ACTIVE else "NEW PASSIVE: %s") % skill.display_name,
+					"text": skill.description,
 				})
 		elif power.level < skill.max_level:
 			options.append({

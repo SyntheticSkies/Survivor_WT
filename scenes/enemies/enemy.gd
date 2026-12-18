@@ -7,7 +7,7 @@ extends CharacterBody2D
 signal died(enemy: Enemy)
 
 @export var max_health := 10.0
-@export var move_speed := 35.0
+@export var move_speed := 28.0
 @export var contact_damage := 5.0
 @export var xp_value := 1
 @export var radius := 6.0

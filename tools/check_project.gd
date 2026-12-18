@@ -26,7 +26,7 @@ func _initialize() -> void:
 	for path in DirAccess.get_files_at("res://data/skills"):
 		if path.ends_with(".tres"):
 			var skill := load("res://data/skills/" + path) as SkillData
-			_check(skill != null and skill.power_scene != null and skill.id != &"",
+			_check(skill != null and skill.id != &"" and (skill.power_scene != null or skill.kind == SkillData.Kind.PASSIVE),
 					"skill '%s' is valid" % path)
 
 	print("\n%s" % ("ALL CHECKS PASSED" if _failures == 0 else "%d CHECK(S) FAILED" % _failures))

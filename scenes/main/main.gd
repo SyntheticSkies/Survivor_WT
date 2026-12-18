@@ -12,6 +12,7 @@ var skills: Array[SkillData] = [
 	preload("res://data/skills/chi_bolt.tres"),
 	preload("res://data/skills/wind_ward.tres"),
 	preload("res://data/skills/thunder_palm.tres"),
+	preload("res://data/skills/hog_wild.tres"),
 ]
 
 var phase := Phase.WAVE

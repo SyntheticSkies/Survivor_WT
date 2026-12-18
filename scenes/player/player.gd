@@ -8,13 +8,15 @@ signal powers_changed
 signal died
 
 const MAX_POWERS := 6
+const MAX_PASSIVES := 6
 const RADIUS := 6.0
 ## How far the sprite reaches above the body origin; keeps the head out of the HUD strip.
 const SPRITE_TOP := 24.0
 const BOB_HEIGHT := 1.0
 const BOB_SPEED := 14.0
 
-@export var move_speed := 90.0
+## Speed without bonuses. Deliberately slow; the "Hog Wild" passive raises it.
+@export var base_move_speed := 70.0
 @export var max_health := 30.0
 @export var pickup_radius := 28.0
 @export var invulnerability_time := 0.6
@@ -22,6 +24,8 @@ const BOB_SPEED := 14.0
 @export var god_mode := false
 
 var health: float
+## Effective speed = base_move_speed * (1 + passive bonuses). Updated by _recalculate_stats().
+var move_speed: float
 var aim_mode := Targeting.Mode.NEAREST
 var facing := Vector2.RIGHT
 var is_dead := false
@@ -36,6 +40,7 @@ var _walk_time := 0.0
 func _ready() -> void:
 	add_to_group("player")
 	health = max_health
+	_recalculate_stats()
 
 
 func _physics_process(delta: float) -> void:
@@ -104,12 +109,22 @@ func get_aim_direction(max_range: float) -> Vector2:
 
 # --- Powers -------------------------------------------------------------------
 
+## All skills the player owns (active and passive).
 func get_powers() -> Array[Power]:
 	var result: Array[Power] = []
 	for child in _powers.get_children():
-		if child is Power:
+		if child is Power and not child.is_queued_for_deletion():
 			result.append(child)
 	return result
+
+
+func count_powers(kind: SkillData.Kind) -> int:
+	return get_powers().filter(func(p: Power) -> bool: return p.data.kind == kind).size()
+
+
+func has_free_slot(kind: SkillData.Kind) -> bool:
+	var limit := MAX_POWERS if kind == SkillData.Kind.ACTIVE else MAX_PASSIVES
+	return count_powers(kind) < limit
 
 
 func get_power(id: StringName) -> Power:
@@ -120,10 +135,12 @@ func get_power(id: StringName) -> Power:
 
 
 func add_power(data: SkillData) -> void:
-	var power: Power = data.power_scene.instantiate()
+	# Passive skills have no behaviour scene; a plain Power node just holds data + level.
+	var power: Power = data.power_scene.instantiate() if data.power_scene else Power.new()
 	power.data = data
 	power.player = self
 	_powers.add_child(power)
+	_recalculate_stats()
 	powers_changed.emit()
 
 
@@ -131,16 +148,29 @@ func level_up_power(id: StringName) -> void:
 	var power := get_power(id)
 	power.level = mini(power.level + 1, power.data.max_level)
 	power.on_level_changed()
+	_recalculate_stats()
 	powers_changed.emit()
 
 
+## Sum of one stat over all passive skills, e.g. 0.28 for +28% move speed.
+func passive_bonus(stat: String) -> float:
+	var total := 0.0
+	for p in get_powers():
+		if p.data.kind == SkillData.Kind.PASSIVE:
+			total += p.stat(stat)
+	return total
+
+
+func _recalculate_stats() -> void:
+	move_speed = base_move_speed * (1.0 + passive_bonus("move_speed"))
+
+
+## One-off bonuses from level-up stat cards (not skills).
 func apply_stat_bonus(stat: String, amount: float) -> void:
 	match stat:
 		"max_health":
 			max_health += amount
 			heal(amount)
-		"move_speed":
-			move_speed *= 1.0 + amount
 		"pickup_radius":
 			pickup_radius *= 1.0 + amount
 

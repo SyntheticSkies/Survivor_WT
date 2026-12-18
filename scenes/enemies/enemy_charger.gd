@@ -5,7 +5,7 @@ enum State { APPROACH, WINDUP, DASH, RECOVER }
 
 @export var trigger_distance := 90.0
 @export var windup_time := 0.7
-@export var dash_speed := 230.0
+@export var dash_speed := 185.0
 @export var dash_time := 0.45
 @export var recover_time := 0.9
 

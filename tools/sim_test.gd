@@ -68,6 +68,15 @@ func _finish() -> void:
 	_check(is_equal_approx(_wd.pressure(1), 0.8), "wave 1 pressure is 80 percent")
 	_check(is_equal_approx(_wd.pressure(_wd.FULL_PRESSURE_WAVE), 1.0), "full pressure from wave %d" % _wd.FULL_PRESSURE_WAVE)
 	_check(_wd.spawn_interval(1) > _wd.spawn_interval(2), "spawns get faster each wave")
+	# Passive skill: Hog Wild raises move speed (+12% at Lv1, +8% per level)
+	var p = _main.player
+	var hog = load("res://data/skills/hog_wild.tres")
+	if p.get_power(hog.id) == null:
+		p.add_power(hog)
+	var lvl: int = p.get_power(hog.id).level
+	var expected: float = p.base_move_speed * (1.0 + 0.12 + 0.08 * (lvl - 1))
+	_check(is_equal_approx(p.move_speed, expected), "Hog Wild Lv%d: speed %.1f (expected %.1f)" % [lvl, p.move_speed, expected])
+	_check(hog.level_up_summary(1) == "move speed +8%", "level-up text: %s" % hog.level_up_summary(1))
 	print("\n%s" % ("ALL CHECKS PASSED" if _failures == 0 else "%d CHECK(S) FAILED" % _failures))
 	# Exit code is set via quit(); returning true from _process ends the loop.
 	quit(1 if _failures > 0 else 0)

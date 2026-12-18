@@ -32,6 +32,7 @@ Wellenende: restliche XP wird eingesammelt
 | Struktur | Wellen; Shop mit Reroll nur jede 3. Welle, sonst kurze Pause |
 | Run-Länge | 15–20 Minuten |
 | Level-Up | Wahl aus 3 Optionen (neue Kraft, Kraft-Stufe, passiver Wert); pausiert sofort. XP-Kurve: frühe Level-Ups schnell, spätere langsamer |
+| Passive Skills | eigene Slots (max. 6), z. B. **Hog Wild** (Bewegungstempo, +12 % auf Lv1, +8 % je Stufe). Grundtempo bewusst langsam |
 | Kräfte | max. 6 gleichzeitig; wirken automatisch. Manche zielen per Maus, Auto-Aim zuschaltbar (nächster / stärkster Gegner in Reichweite) |
 | Kraft-Progression | Flache Stufen (z. B. +Schaden). Nach 5 Stufen Wahl einer **Spezialisierung**, die eigene Stufenwerte hinzufügt (z. B. Firebolt → Frostfirebolt: +Schaden **und** +Slow) |
 | Elemente | Feuer, Eis, Wind, Blitz, Natur, Schatten, Licht, Gift, Metall |

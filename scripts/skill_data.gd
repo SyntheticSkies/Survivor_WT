@@ -20,10 +20,19 @@ const ELEMENT_COLORS := {
 	Element.METAL: Color("c9ccd6"),
 }
 
+## ACTIVE skills have a behaviour scene and use one of the power slots.
+## PASSIVE skills only modify player stats (see Player.PASSIVE_STATS) and use separate slots.
+enum Kind { ACTIVE, PASSIVE }
+
+## Stats shown as percentages in level-up texts (stored as fractions, 0.08 = +8%).
+const PERCENT_STATS := ["move_speed"]
+
 @export var id: StringName
 @export var display_name := ""
 @export_multiline var description := ""
+@export var kind := Kind.ACTIVE
 @export var element := Element.LIGHT
+## Behaviour of an ACTIVE skill. Leave empty for PASSIVE skills.
 @export var power_scene: PackedScene
 @export var max_level := 5
 @export var base_stats: Dictionary = {}
@@ -48,6 +57,12 @@ func level_up_summary(level: int) -> String:
 			before = floorf(before)
 			after = floorf(after)
 		var diff := after - before
-		if not is_zero_approx(diff):
-			parts.append("%s %s%s" % [stat, "+" if diff > 0 else "", str(snappedf(diff, 0.01))])
+		if is_zero_approx(diff):
+			continue
+		var prefix := "+" if diff > 0 else ""
+		var label := String(stat).replace("_", " ")
+		if stat in PERCENT_STATS:
+			parts.append("%s %s%d%%" % [label, prefix, roundi(diff * 100.0)])
+		else:
+			parts.append("%s %s%s" % [label, prefix, str(snappedf(diff, 0.01))])
 	return ", ".join(parts)

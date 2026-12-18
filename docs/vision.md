@@ -29,9 +29,9 @@ Wellenende: restliche XP wird eingesammelt
 |---|---|
 | Ziel | Hobbyprojekt, Veröffentlichung (Steam/itch.io) möglich |
 | Plattform | Windows; Tastatur + Maus, Gamepad optional |
-| Struktur | Wellen, Shop nach jeder Welle mit Reroll |
+| Struktur | Wellen; Shop mit Reroll nur jede 3. Welle, sonst kurze Pause |
 | Run-Länge | 15–20 Minuten |
-| Level-Up | Wahl aus 3 Optionen: neue Kraft, Kraft-Stufe oder passiver Wert |
+| Level-Up | Wahl aus 3 Optionen (neue Kraft, Kraft-Stufe, passiver Wert); pausiert sofort. XP-Kurve: frühe Level-Ups schnell, spätere langsamer |
 | Kräfte | max. 6 gleichzeitig; wirken automatisch. Manche zielen per Maus, Auto-Aim zuschaltbar (nächster / stärkster Gegner in Reichweite) |
 | Kraft-Progression | Flache Stufen (z. B. +Schaden). Nach 5 Stufen Wahl einer **Spezialisierung**, die eigene Stufenwerte hinzufügt (z. B. Firebolt → Frostfirebolt: +Schaden **und** +Slow) |
 | Elemente | Feuer, Eis, Wind, Blitz, Natur, Schatten, Licht, Gift, Metall |
@@ -42,7 +42,7 @@ Wellenende: restliche XP wird eingesammelt
 | Beute | XP mit verbesserbarem Sammelradius, Auto-Sammeln am Wellenende, Heiltränke, Truhen |
 | Arena | Eine Arena, keine Hindernisse; gesamter Bildschirm, kein Scrolling |
 | Auflösung | 480×270, ganzzahlig skaliert |
-| Grafik | Leicht schräge Draufsicht (SNES-Stil). Figuren 24×24, normale Gegner 16×16. Eigene Pixel-Art in Aseprite. Etwas größere Palette, damit 9 Elemente unterscheidbar bleiben |
+| Grafik | Schräge Draufsicht, eher steiler à la Cult of the Lamb. Figuren 24×24, normale Gegner 16×16. Eigene Pixel-Art in Aseprite. Etwas größere Palette, damit 9 Elemente unterscheidbar bleiben |
 | Ton | Cozy, märchenhaft. Spielfiguren sind Igel |
 | Audio | Zunächst freie Platzhalter |
 | Sprache | Spiel und Code auf Englisch; Deutsch später möglich |
@@ -50,7 +50,7 @@ Wellenende: restliche XP wird eingesammelt
 ## Offene Fragen
 
 - **Mini-Challenges** zwischen den Gegnern für Bonus-XP/Tränke – Form und Häufigkeit?
-- **Level-Up-Zeitpunkt:** sofort (pausiert mitten im Kampf, aktuell so umgesetzt) oder gesammelt am Wellenende wie bei Brotato?
+- **Auflösung und Sprite-Größe:** wird mit den ersten Sprites entschieden (Ziel: scharf auf 1080p).
 - **Shop:** Was wird gekauft (passive Gegenstände, Kräfte, Tränke)? Welche Währung (Gold, Seelen …)?
 - **Spezialisierungen:** pro Kraft 2–4 Optionen – wer entwirft die erste Liste?
 - **Mönch:** Welche Kräfte und Elemente gehören zum Kern der Klasse? (Prototyp: Chi Bolt/Licht, Wind Ward/Wind, Thunder Palm/Blitz)

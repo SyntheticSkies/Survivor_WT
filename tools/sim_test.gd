@@ -98,6 +98,7 @@ func _finish() -> void:
 	_check(hog.level_up_summary(1) == "move speed +8%", "level-up text: %s" % hog.level_up_summary(1))
 
 	_check_melee_reach()
+	_check_views(p)
 	print("\n%s" % ("ALL CHECKS PASSED" if _failures == 0 else "%d CHECK(S) FAILED" % _failures))
 	# Free the game scene now so nothing is still alive at exit (avoids leak warnings).
 	root.remove_child(_main)
@@ -139,3 +140,14 @@ func _check(ok: bool, label: String) -> void:
 	print("[%s] %s" % ["OK" if ok else "FAIL", label])
 	if not ok:
 		_failures += 1
+
+
+## Walking up shows the back, down the front, sideways/diagonal the side view (flipped right).
+func _check_views(p) -> void:
+	var cases := [[Vector2.UP, 2, false], [Vector2.DOWN, 1, false],
+			[Vector2.RIGHT, 0, true], [Vector2.LEFT, 0, false], [Vector2(0.7, 0.7), 0, true]]
+	for c in cases:
+		p._update_sprite(c[0], 0.016)
+		var sprite: Sprite2D = p.get_node("Sprite")
+		_check(p.view == c[1] and sprite.flip_h == c[2],
+				"walking %s -> view %d, flipped %s" % [c[0], p.view, sprite.flip_h])

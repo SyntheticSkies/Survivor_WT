@@ -12,6 +12,10 @@ extends Resource
 @export_group("Look")
 ## Sprite facing left, feet at the bottom centre. Empty = placeholder drawing.
 @export var sprite: Texture2D
+## Optional views; the side sprite is used while one is missing.
+## Front = walking down (towards the camera), back = walking up. Not flipped.
+@export var sprite_front: Texture2D
+@export var sprite_back: Texture2D
 @export var sprite_offset := Vector2(0, -9)
 @export var placeholder_color := Color.WHITE
 

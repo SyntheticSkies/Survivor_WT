@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ciqeyals5fyxc"
-path="res://.godot/imported/Base_Forest.png-0bcd266d2eabb8d00e9dddb4381b649a.ctex"
+path="res://.godot/imported/Base_Forest.png-d6f0b7e7ca08fe8fb7f8e4d4dfb16551.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/bars/Arena/Forest_Stage/Base_Forest.png"
-dest_files=["res://.godot/imported/Base_Forest.png-0bcd266d2eabb8d00e9dddb4381b649a.ctex"]
+source_file="res://assets/sprites/Arena/Forest_Stage/Base_Forest.png"
+dest_files=["res://.godot/imported/Base_Forest.png-d6f0b7e7ca08fe8fb7f8e4d4dfb16551.ctex"]
 
 [params]
 

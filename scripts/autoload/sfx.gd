@@ -12,8 +12,8 @@ const VOICES := 16
 const SOUNDS := {
 	"punch": [["punch_1.wav", "punch_2.wav", "punch_3.wav"], -4.0, 0.05],
 	"swing": [["swing.wav"], -14.0, 0.08],
-	"hit": [["hit.wav"], -10.0, 0.05],
-	"enemy_die": [["enemy_die.wav"], -10.0, 0.06],
+	"hit": [["hit_1.ogg", "hit_2.ogg", "hit_3.ogg"], -8.0, 0.05],
+	"enemy_die": [["enemy_die_1.wav", "enemy_die_2.wav", "enemy_die_3.wav"], -10.0, 0.06],
 	"xp_pickup": [["xp_pickup.wav"], -16.0, 0.05],
 	"level_up": [["level_up.wav"], -4.0, 0.0],
 	"player_hurt": [["player_hurt.wav"], -2.0, 0.1],

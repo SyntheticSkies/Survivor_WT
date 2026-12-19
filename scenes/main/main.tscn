@@ -6,7 +6,7 @@
 [ext_resource type="Script" path="res://scenes/main/wave_director.gd" id="4_waves"]
 [ext_resource type="Script" path="res://scenes/ui/hud.gd" id="5_hud"]
 [ext_resource type="Script" path="res://scenes/ui/choice_screen.gd" id="6_screen"]
-[ext_resource type="Texture2D" path="res://assets/sprites/bars/Arena/Forest_Stage/Base_Forest.png" id="7_forest"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Arena/Forest_Stage/Base_Forest.png" id="7_forest"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_main")

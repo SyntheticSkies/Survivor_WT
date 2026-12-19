@@ -31,6 +31,9 @@ var aim_mode := Targeting.Mode.NEAREST
 var facing := Vector2.RIGHT
 var is_dead := false
 var player_class: ClassData
+## Which way the sprite looks; changes only while moving.
+enum View { SIDE, FRONT, BACK }
+var view := View.SIDE
 var _iframes := 0.0
 var _walk_time := 0.0
 
@@ -52,11 +55,8 @@ func apply_class(c: ClassData) -> void:
 	health = max_health
 	base_move_speed = c.base_move_speed
 	pickup_radius = c.pickup_radius
-	if c.sprite:
-		_sprite.texture = c.sprite
-		_sprite.offset = c.sprite_offset
-	else:
-		_sprite.texture = null  # _draw() paints a placeholder instead
+	_sprite.offset = c.sprite_offset
+	_apply_view(View.SIDE)  # no side sprite -> texture null -> _draw() paints a placeholder
 	add_power(c.starting_skill)
 	_recalculate_stats()
 	health_changed.emit(health, max_health)
@@ -84,9 +84,14 @@ func _physics_process(delta: float) -> void:
 
 
 func _update_sprite(dir: Vector2, delta: float) -> void:
-	# The sprite is drawn facing left; flip it when walking right.
-	if dir.x != 0.0:
-		_sprite.flip_h = dir.x > 0.0
+	# Mostly vertical movement shows back (up) or front (down); diagonals and
+	# horizontal movement show the side view, which is drawn facing left.
+	if dir != Vector2.ZERO:
+		if absf(dir.y) > absf(dir.x):
+			_apply_view(View.BACK if dir.y < 0.0 else View.FRONT)
+		else:
+			_apply_view(View.SIDE)
+			_sprite.flip_h = dir.x > 0.0
 	# Small hop while walking, rounded to whole pixels to stay crisp.
 	_walk_time = _walk_time + delta if dir != Vector2.ZERO else 0.0
 	_sprite.position.y = -roundf(absf(sin(_walk_time * BOB_SPEED)) * BOB_HEIGHT)
@@ -94,6 +99,23 @@ func _update_sprite(dir: Vector2, delta: float) -> void:
 	_sprite.visible = not (_iframes > 0.0 and int(_iframes * 20.0) % 2 == 0)
 	if _sprite.texture == null:
 		queue_redraw()  # placeholder is drawn in _draw()
+
+
+func _apply_view(v: View) -> void:
+	view = v
+	if player_class == null:
+		return
+	var tex: Texture2D = player_class.sprite
+	match v:
+		View.FRONT:
+			if player_class.sprite_front:
+				tex = player_class.sprite_front
+		View.BACK:
+			if player_class.sprite_back:
+				tex = player_class.sprite_back
+	_sprite.texture = tex
+	if v != View.SIDE:
+		_sprite.flip_h = false
 
 
 func _unhandled_input(event: InputEvent) -> void:

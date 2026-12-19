@@ -44,6 +44,7 @@ func _on_body_entered(body: Node2D) -> void:
 	if body is Enemy and body.is_dying:
 		return
 	body.take_damage(damage, velocity.normalized() * 60.0)
+	Sfx.play("hit")
 	pierce -= 1
 	if pierce < 0:
 		_spent = true

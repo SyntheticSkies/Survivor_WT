@@ -22,3 +22,5 @@ func _physics_process(delta: float) -> void:
 		var target := candidates[i]
 		effects_layer().add_child(StrikeEffect.create(target.global_position, data.color()))
 		target.take_damage(stat("damage"))
+	if data.cast_sound:
+		Sfx.play(data.cast_sound)

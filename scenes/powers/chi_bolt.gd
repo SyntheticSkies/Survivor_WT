@@ -22,3 +22,5 @@ func _physics_process(delta: float) -> void:
 		bolt.setup(player.global_position, dir.rotated(angle) * stat("speed"), stat("damage"),
 				int(stat("pierce")), data.color(), false)
 		projectiles_layer().add_child(bolt)
+	if data.cast_sound:
+		Sfx.play(data.cast_sound)

@@ -34,6 +34,8 @@ const PERCENT_STATS := ["move_speed"]
 @export var element := Element.LIGHT
 ## Behaviour of an ACTIVE skill. Leave empty for PASSIVE skills.
 @export var power_scene: PackedScene
+## Sound name from the Sfx autoload played when the skill triggers (empty = none).
+@export var cast_sound := ""
 @export var max_level := 5
 @export var base_stats: Dictionary = {}
 @export var per_level: Dictionary = {}

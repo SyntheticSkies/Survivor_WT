@@ -30,6 +30,7 @@ var move_speed: float
 var aim_mode := Targeting.Mode.NEAREST
 var facing := Vector2.RIGHT
 var is_dead := false
+var player_class: ClassData
 var _iframes := 0.0
 var _walk_time := 0.0
 
@@ -42,6 +43,24 @@ func _ready() -> void:
 	add_to_group("player")
 	health = max_health
 	_recalculate_stats()
+
+
+## Sets look, base stats and the default attack from a class. Call once before the run starts.
+func apply_class(c: ClassData) -> void:
+	player_class = c
+	max_health = c.max_health
+	health = max_health
+	base_move_speed = c.base_move_speed
+	pickup_radius = c.pickup_radius
+	if c.sprite:
+		_sprite.texture = c.sprite
+		_sprite.offset = c.sprite_offset
+	else:
+		_sprite.texture = null  # _draw() paints a placeholder instead
+	add_power(c.starting_skill)
+	_recalculate_stats()
+	health_changed.emit(health, max_health)
+	queue_redraw()
 
 
 func _physics_process(delta: float) -> void:
@@ -73,6 +92,8 @@ func _update_sprite(dir: Vector2, delta: float) -> void:
 	_sprite.position.y = -roundf(absf(sin(_walk_time * BOB_SPEED)) * BOB_HEIGHT)
 	# Blink while invulnerable.
 	_sprite.visible = not (_iframes > 0.0 and int(_iframes * 20.0) % 2 == 0)
+	if _sprite.texture == null:
+		queue_redraw()  # placeholder is drawn in _draw()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -86,6 +107,7 @@ func take_damage(amount: float, _knockback := Vector2.ZERO) -> void:
 		return
 	health = maxf(health - amount, 0.0)
 	_iframes = invulnerability_time
+	Sfx.play("player_hurt")
 	health_changed.emit(health, max_health)
 	if health == 0.0:
 		is_dead = true
@@ -180,3 +202,20 @@ func _draw() -> void:
 	# Soft shadow under the feet (drawn behind the sprite, which is a child node).
 	draw_set_transform(Vector2(0, 6), 0.0, Vector2(1.0, 0.4))
 	draw_circle(Vector2.ZERO, 9.0, Color(0, 0, 0, 0.25))
+	draw_set_transform(Vector2.ZERO)
+	if _sprite.texture == null and player_class and _sprite.visible:
+		_draw_placeholder(player_class.placeholder_color)
+
+
+## Stand-in until the class has a sprite: round body, big eyes, wizard hat.
+func _draw_placeholder(color: Color) -> void:
+	var bob := _sprite.position.y
+	var look := 1.0 if _sprite.flip_h else -1.0  # sprites face left by convention
+	draw_circle(Vector2(0, -5 + bob), 8.0, color)
+	draw_circle(Vector2(0, -2 + bob), 5.0, color.lightened(0.35))
+	for ex in [-3.0, 3.0]:
+		draw_circle(Vector2(ex + look, -8 + bob), 2.2, Color.WHITE)
+		draw_circle(Vector2(ex + look * 1.6, -8 + bob), 1.0, Color.BLACK)
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(-8, -11 + bob), Vector2(8, -11 + bob), Vector2(2 + look * 4, -24 + bob)]),
+		Color("3b3b8f"))

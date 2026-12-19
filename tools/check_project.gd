@@ -29,6 +29,12 @@ func _initialize() -> void:
 			_check(skill != null and skill.id != &"" and (skill.power_scene != null or skill.kind == SkillData.Kind.PASSIVE),
 					"skill '%s' is valid" % path)
 
+	for path in DirAccess.get_files_at("res://data/classes"):
+		if path.ends_with(".tres"):
+			var c := load("res://data/classes/" + path) as ClassData
+			_check(c != null and c.starting_skill != null and c.skill_pool.has(c.starting_skill),
+					"class '%s' is valid (starting skill in its pool)" % path)
+
 	print("\n%s" % ("ALL CHECKS PASSED" if _failures == 0 else "%d CHECK(S) FAILED" % _failures))
 	quit(1 if _failures > 0 else 0)
 

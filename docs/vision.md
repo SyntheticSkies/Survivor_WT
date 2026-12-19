@@ -37,7 +37,8 @@ Wellenende: restliche XP wird eingesammelt
 | Kraft-Progression | Flache Stufen (z. B. +Schaden). Nach 5 Stufen Wahl einer **Spezialisierung**, die eigene Stufenwerte hinzufügt (z. B. Firebolt → Frostfirebolt: +Schaden **und** +Slow) |
 | Elemente | Feuer, Eis, Wind, Blitz, Natur, Schatten, Licht, Gift, Metall |
 | Meta-Fortschritt | Skillbaum pro Klasse/Archetyp (z. B. Druide → Gestaltwandel oder Naturschaden) |
-| Klassen | Start mit **einer**: dem **Mönch** |
+| Klassen | **Mönch** (Igel): Standardangriff Melee „Pawnch“ – trifft nur in Reichweite. **Elementarmagier** (Eule, Platzhalter): Standardangriff Firebolt. Jede Klasse hat Grundwerte und einen eigenen Skill-Pool; Klassenwahl vor jedem Run |
+| Sounds | CC0-Platzhalter (OpenGameArt), Quellen in CREDITS.md |
 | Gegner | Start mit 3 Typen: Nahkämpfer, Fernkampf-Magier, Charger. Spawns mit 1 s Vorwarnung; Nahkämpfer spawnen näher am Spieler, Fernkämpfer weiter weg |
 | Bosse | Elite-Gegner zwischendurch und Endboss |
 | Beute | XP mit verbesserbarem Sammelradius, Auto-Sammeln am Wellenende, Heiltränke, Truhen |

@@ -20,7 +20,8 @@ run() {
 
 "$GODOT" --headless --path . --import >/dev/null 2>&1
 run "project config" -s res://tools/check_project.gd
-run "gameplay simulation" --fixed-fps 60 -s res://tools/sim_test.gd
+run "gameplay simulation (Monk)" --fixed-fps 60 -s res://tools/sim_test.gd -- --class=0
+run "gameplay simulation (Elementalist)" --fixed-fps 60 -s res://tools/sim_test.gd -- --class=1
 
 echo
 [ $status -eq 0 ] && echo "ALL TESTS PASSED" || echo "TESTS FAILED"

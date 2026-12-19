@@ -54,6 +54,7 @@ func open(title: String, body: String, options: PackedStringArray) -> void:
 		var button := Button.new()
 		button.text = options[i]
 		button.pressed.connect(choose.bind(i))
+		button.focus_entered.connect(Sfx.play.bind("ui_select"))
 		_buttons.add_child(button)
 	visible = true
 	get_tree().paused = true
@@ -66,4 +67,5 @@ func choose(index: int) -> void:
 		return
 	visible = false
 	get_tree().paused = false
+	Sfx.play("ui_confirm")
 	chosen.emit(index)

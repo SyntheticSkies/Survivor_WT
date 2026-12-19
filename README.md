@@ -61,7 +61,8 @@ Conventions: characters face **left** (the game flips them), feet at the bottom 
 
 ```
 assets/            sprites, audio, fonts (raw material)
-data/skills/       one SkillData .tres per power – tweak numbers in the inspector
+data/classes/      one ClassData .tres per playable class (animal, stats, default attack, skill pool)
+data/skills/       one SkillData .tres per skill – tweak numbers in the inspector
 docs/              design documents
 scenes/            scenes by feature; scene + script live together
   main/            game scene, game flow, wave director
@@ -71,7 +72,7 @@ scenes/            scenes by feature; scene + script live together
   combat/          projectiles, effects
   pickups/         XP gems
   ui/              HUD, modal choice screen
-scripts/           shared code: Run autoload, Arena, Targeting, SkillData, UpgradePool
+scripts/           shared code: Run + Sfx autoloads, Arena, Targeting, SkillData, ClassData, UpgradePool
 tools/             test and helper scripts, not part of the game
 ```
 
@@ -81,4 +82,13 @@ tools/             test and helper scripts, not part of the game
 
 1. Create `scenes/powers/<name>.gd` extending `Power` (read values with `stat("damage")`) and a scene with that script.
 2. Create `data/skills/<name>.tres` (*New Resource → SkillData*), set `power_scene`, `base_stats`, `per_level`.
-3. Add it to the `skills` list in `scenes/main/main.gd`.
+3. Add it to the `skill_pool` of the class(es) in `data/classes/` (inspector).
+
+## Adding a class
+
+1. *New Resource → ClassData* in `data/classes/`: name, animal, stats, sprite (optional – placeholder otherwise), `starting_skill`, `skill_pool`.
+2. Add it to the `classes` list in `scenes/main/main.gd`.
+
+## Sound
+
+`Sfx.play("punch")` – names and files are listed in `scripts/autoload/sfx.gd`. All sounds are CC0, sources in [CREDITS.md](CREDITS.md).

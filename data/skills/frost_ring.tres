@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/skill_data.gd" id="1_skill"]
+[ext_resource type="PackedScene" path="res://scenes/powers/wind_ward.tscn" id="2_scene"]
+
+[resource]
+script = ExtResource("1_skill")
+id = &"frost_ring"
+display_name = "Frost Ring"
+description = "A ring of biting cold that hurts nearby enemies."
+element = 1
+power_scene = ExtResource("2_scene")
+cast_sound = ""
+max_level = 5
+base_stats = {"cooldown": 0.7, "damage": 2.5, "knockback": 40.0, "radius": 30.0}
+per_level = {"damage": 1.5, "radius": 4.0}

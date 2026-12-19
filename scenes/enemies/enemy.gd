@@ -60,6 +60,7 @@ func die() -> void:
 		return
 	is_dying = true
 	Run.enemies_killed += 1
+	Sfx.play("enemy_die")
 	died.emit(self)
 	queue_free()
 

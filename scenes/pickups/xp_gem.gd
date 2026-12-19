@@ -30,6 +30,7 @@ func collect() -> void:
 	if is_queued_for_deletion():
 		return
 	Run.add_xp(value)
+	Sfx.play("xp_pickup", 0.15)
 	queue_free()
 
 

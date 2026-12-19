@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ClassData" format=3]
+
+[ext_resource type="Script" path="res://scripts/class_data.gd" id="1_class"]
+[ext_resource type="Script" path="res://scripts/skill_data.gd" id="2_skill"]
+[ext_resource type="Resource" path="res://data/skills/firebolt.tres" id="10_firebolt"]
+[ext_resource type="Resource" path="res://data/skills/frost_ring.tres" id="11_frost_ring"]
+[ext_resource type="Resource" path="res://data/skills/storm_call.tres" id="12_storm_call"]
+[ext_resource type="Resource" path="res://data/skills/tailwind.tres" id="13_tailwind"]
+
+[resource]
+script = ExtResource("1_class")
+id = &"elementalist"
+display_name = "Elementalist"
+animal = "Owl"
+description = "A wise owl who commands fire, frost and storm from a distance."
+placeholder_color = Color(0.62, 0.5, 0.36, 1)
+max_health = 24.0
+base_move_speed = 72.0
+pickup_radius = 36.0
+starting_skill = ExtResource("10_firebolt")
+skill_pool = Array[ExtResource("2_skill")]([ExtResource("10_firebolt"), ExtResource("11_frost_ring"), ExtResource("12_storm_call"), ExtResource("13_tailwind")])

@@ -1,21 +1,18 @@
 extends Node2D
 ## Game scene: wires player, waves, pickups and UI together and owns the game flow.
 ##
-## Flow: WAVE -> (level-ups pause the game) -> wave timer ends -> enemies vanish,
-## remaining XP is collected -> open level-ups -> WAVE_END screen (shop later) -> next WAVE.
+## Flow: CLASS_SELECT -> WAVE -> (level-ups pause the game) -> wave timer ends -> enemies
+## vanish, remaining XP is collected -> open level-ups -> WAVE_END (shop later) -> next WAVE.
 
-enum Phase { WAVE, LEVEL_UP, WAVE_END, PAUSED, OVER }
+enum Phase { CLASS_SELECT, WAVE, LEVEL_UP, WAVE_END, PAUSED, OVER }
 
-const STARTING_SKILL := preload("res://data/skills/chi_bolt.tres")
-
-var skills: Array[SkillData] = [
-	preload("res://data/skills/chi_bolt.tres"),
-	preload("res://data/skills/wind_ward.tres"),
-	preload("res://data/skills/thunder_palm.tres"),
-	preload("res://data/skills/hog_wild.tres"),
+## Playable classes in menu order. Add a new class here after creating its .tres.
+var classes: Array[ClassData] = [
+	preload("res://data/classes/monk.tres"),
+	preload("res://data/classes/elementalist.tres"),
 ]
 
-var phase := Phase.WAVE
+var phase := Phase.CLASS_SELECT
 var _wave_over := false
 var _level_up_options: Array[Dictionary] = []
 
@@ -49,7 +46,19 @@ func _ready() -> void:
 	hud.set_aim_mode(player.aim_mode)
 
 	player.global_position = Arena.RECT.get_center()
-	player.add_power(STARTING_SKILL)
+	_open_class_select()
+
+
+func _open_class_select() -> void:
+	phase = Phase.CLASS_SELECT
+	var labels: PackedStringArray = []
+	for c in classes:
+		labels.append("%s (%s)\n%s" % [c.display_name, c.animal, c.description])
+	screen.open("Choose your hero", "", labels)
+
+
+func _start_run(c: ClassData) -> void:
+	player.apply_class(c)
 	_start_wave(1)
 
 
@@ -106,7 +115,8 @@ func _on_level_gained(_level: int) -> void:
 
 func _open_level_up() -> void:
 	phase = Phase.LEVEL_UP
-	_level_up_options = UpgradePool.roll(player, skills, 3)
+	_level_up_options = UpgradePool.roll(player, player.player_class.skill_pool, 3)
+	Sfx.play("level_up", 0.0)
 	var labels: PackedStringArray = []
 	for option in _level_up_options:
 		labels.append("%s\n%s" % [option["title"], option["text"]])
@@ -127,9 +137,11 @@ func _continue() -> void:
 func _show_wave_end() -> void:
 	if Run.wave >= Run.WAVE_COUNT:
 		phase = Phase.OVER
+		Sfx.play("victory", 0.0)
 		screen.open("Victory!", _run_summary(), ["Play again"])
 		return
 	phase = Phase.WAVE_END
+	Sfx.play("wave_clear", 0.0)
 	if Run.wave % Run.SHOP_EVERY_N_WAVES == 0:
 		screen.open("Wave %d cleared" % Run.wave, "The shop will appear here (milestone 2).",
 				["Start wave %d" % (Run.wave + 1)])
@@ -143,11 +155,14 @@ func _show_wave_end() -> void:
 func _on_player_died() -> void:
 	phase = Phase.OVER
 	wave_director.stop()
+	Sfx.play("defeat", 0.0)
 	screen.open("Defeated", _run_summary(), ["Try again"])
 
 
 func _on_choice(index: int) -> void:
 	match phase:
+		Phase.CLASS_SELECT:
+			_start_run(classes[index])
 		Phase.LEVEL_UP:
 			UpgradePool.apply(player, _level_up_options[index])
 			Run.pending_level_ups -= 1

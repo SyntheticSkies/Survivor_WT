@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/skill_data.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+id = &"tailwind"
+display_name = "Tailwind"
+description = "The wind is on your side. Move faster."
+kind = 1
+element = 2
+max_level = 5
+base_stats = {"move_speed": 0.1}
+per_level = {"move_speed": 0.07}

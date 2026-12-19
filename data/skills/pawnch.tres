@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/skill_data.gd" id="1_skill"]
+[ext_resource type="PackedScene" path="res://scenes/powers/melee_strike.tscn" id="2_scene"]
+
+[resource]
+script = ExtResource("1_skill")
+id = &"pawnch"
+display_name = "Pawnch"
+description = "Quick paw strikes in front of you. Only hits what is within reach."
+element = 6
+power_scene = ExtResource("2_scene")
+cast_sound = "punch"
+max_level = 5
+base_stats = {"arc": 120.0, "cooldown": 0.5, "damage": 9.0, "knockback": 90.0, "range": 26.0}
+per_level = {"arc": 10.0, "cooldown": -0.04, "damage": 3.0, "range": 2.0}

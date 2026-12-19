@@ -7,13 +7,15 @@ extends Node2D
 ##   walls      top 40 px (HUD + 20 px wall face, 3/4 view), left/right/bottom 16 px
 ##   floor      RECT = 608x304 = 38x19 tiles of 16 px - the walkable area
 ##
-## If assets/sprites/arena/arena.png exists (full-screen 640x360 art) it is drawn,
-## otherwise a placeholder.
+## `background` (full-screen 640x360 art, set in main.tscn) is drawn behind everything;
+## without it a placeholder with walls and a tile grid is drawn.
 
 const SCREEN := Vector2(640, 360)
 const HUD_HEIGHT := 20.0
 const RECT := Rect2(16, 40, 608, 304)
-const ART_PATH := "res://assets/sprites/arena/arena.png"
+
+## Full-screen stage art (640x360). Empty = placeholder.
+@export var background: Texture2D
 
 
 ## Keeps a circle of the given radius inside the arena.
@@ -30,15 +32,15 @@ static func random_point(margin := 0.0) -> Vector2:
 
 
 func _ready() -> void:
-	if ResourceLoader.exists(ART_PATH):
+	if background:
 		var art := Sprite2D.new()
-		art.texture = load(ART_PATH)
+		art.texture = background
 		art.centered = false
 		add_child(art)
 
 
 func _draw() -> void:
-	if ResourceLoader.exists(ART_PATH):
+	if background:
 		return
 	# Placeholder: walls around a checkered 16 px floor.
 	draw_rect(Rect2(Vector2.ZERO, SCREEN), Color(0.24, 0.2, 0.18))

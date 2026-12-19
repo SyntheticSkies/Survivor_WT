@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://scripts/class_data.gd" id="1_class"]
 [ext_resource type="Script" path="res://scripts/skill_data.gd" id="2_skill"]
 [ext_resource type="Texture2D" path="res://assets/sprites/player/kirpi.png" id="3_sprite"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player/Kirpi_front.png" id="4_front"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player/Kirpi_back.png" id="5_back"]
 [ext_resource type="Resource" path="res://data/skills/pawnch.tres" id="10_pawnch"]
 [ext_resource type="Resource" path="res://data/skills/wind_ward.tres" id="11_wind_ward"]
 [ext_resource type="Resource" path="res://data/skills/thunder_palm.tres" id="12_thunder_palm"]
@@ -16,6 +18,8 @@ display_name = "Monk"
 animal = "Hedgehog"
 description = "A calm hedgehog who fights up close with quick paw strikes."
 sprite = ExtResource("3_sprite")
+sprite_front = ExtResource("4_front")
+sprite_back = ExtResource("5_back")
 placeholder_color = Color(0.42, 0.29, 0.18, 1)
 max_health = 34.0
 base_move_speed = 70.0

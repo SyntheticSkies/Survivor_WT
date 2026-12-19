@@ -42,7 +42,8 @@ Wellenende: restliche XP wird eingesammelt
 | Bosse | Elite-Gegner zwischendurch und Endboss |
 | Beute | XP mit verbesserbarem Sammelradius, Auto-Sammeln am Wellenende, Heiltränke, Truhen |
 | Arena | Eine Arena, keine Hindernisse; gesamter Bildschirm, kein Scrolling |
-| Auflösung | 640×360, ganzzahlig skaliert (×3 = 1080p) |
+| Auflösung | 640×360, ganzzahlig skaliert (×3 = 1080p); feinere Pixel als Enter the Gungeon (480×270) |
+| Arena-Layout | Bild 640×360: HUD-Leiste 20 px, obere Wand 40 px, Seiten-/Unterwand 16 px, Boden 608×304 (38×19 Kacheln à 16 px). Vorlage: docs/arena_template.png |
 | Grafik | Schräge Draufsicht, eher steiler à la Cult of the Lamb. Figuren 32×32, normale Gegner ca. 24×24. Eigene Pixel-Art in Aseprite. Etwas größere Palette, damit 9 Elemente unterscheidbar bleiben |
 | Ton | Cozy, märchenhaft. Spielfiguren sind Igel |
 | Audio | Zunächst freie Platzhalter |

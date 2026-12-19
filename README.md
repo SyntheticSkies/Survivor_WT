@@ -52,7 +52,7 @@ Conventions: characters face **left** (the game flips them), feet at the bottom 
 | | |
 |---|---|
 | Internal resolution | 640 × 360 (16:9), integer-scaled: ×2 = 720p window, ×3 = 1080p, ×6 = 4K |
-| Arena | the whole screen, no camera movement; top strip is HUD (`Arena.RECT`) |
+| Arena | the whole screen, no camera movement. Art 640 × 360 (`assets/sprites/arena/arena.aseprite`): HUD strip y 0–20, top wall 40 px (HUD + 20 px wall face), side + bottom walls 16 px, floor `Arena.RECT` = 608 × 304 (38 × 19 tiles of 16 px). Template: `docs/arena_template.png` |
 | Texture filter | nearest (pixel-sharp) |
 | Renderer | Compatibility (OpenGL) – lightweight, web export possible |
 | Physics layers | 2 player, 3 enemies, 4 player projectiles, 5 enemy projectiles |

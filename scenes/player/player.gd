@@ -10,8 +10,9 @@ signal died
 const MAX_POWERS := 6
 const MAX_PASSIVES := 6
 const RADIUS := 6.0
-## How far the sprite reaches above the body origin; keeps the head out of the HUD strip.
-const SPRITE_TOP := 24.0
+## How far the sprite reaches above the body origin; keeps the head out of the HUD strip
+## (the head may overlap the upper wall, as in a 3/4 view).
+const SPRITE_TOP := 23.0
 const BOB_HEIGHT := 1.0
 const BOB_SPEED := 14.0
 
@@ -52,7 +53,7 @@ func _physics_process(delta: float) -> void:
 	velocity = dir * move_speed
 	move_and_slide()
 	global_position = Arena.clamp_point(global_position, RADIUS)
-	global_position.y = maxf(global_position.y, Arena.RECT.position.y + SPRITE_TOP)
+	global_position.y = maxf(global_position.y, Arena.HUD_HEIGHT + SPRITE_TOP)
 
 	_iframes = maxf(_iframes - delta, 0.0)
 	if _iframes == 0.0:

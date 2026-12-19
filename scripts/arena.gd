@@ -1,9 +1,19 @@
 class_name Arena
 extends Node2D
 ## The static playfield. The whole screen is the level, there is no camera movement.
-## The top strip is reserved for the HUD.
+##
+## Screen layout (640x360, see docs/vision.md):
+##   y 0..20    HUD strip, drawn on top of the upper wall
+##   walls      top 40 px (HUD + 20 px wall face, 3/4 view), left/right/bottom 16 px
+##   floor      RECT = 608x304 = 38x19 tiles of 16 px - the walkable area
+##
+## If assets/sprites/arena/arena.png exists (full-screen 640x360 art) it is drawn,
+## otherwise a placeholder.
 
-const RECT := Rect2(8, 20, 624, 332)
+const SCREEN := Vector2(640, 360)
+const HUD_HEIGHT := 20.0
+const RECT := Rect2(16, 40, 608, 304)
+const ART_PATH := "res://assets/sprites/arena/arena.png"
 
 
 ## Keeps a circle of the given radius inside the arena.
@@ -19,13 +29,23 @@ static func random_point(margin := 0.0) -> Vector2:
 		randf_range(RECT.position.y + margin, RECT.end.y - margin))
 
 
+func _ready() -> void:
+	if ResourceLoader.exists(ART_PATH):
+		var art := Sprite2D.new()
+		art.texture = load(ART_PATH)
+		art.centered = false
+		add_child(art)
+
+
 func _draw() -> void:
+	if ResourceLoader.exists(ART_PATH):
+		return
+	# Placeholder: walls around a checkered 16 px floor.
+	draw_rect(Rect2(Vector2.ZERO, SCREEN), Color(0.24, 0.2, 0.18))
+	draw_rect(Rect2(RECT.position.x, HUD_HEIGHT, RECT.size.x, RECT.position.y - HUD_HEIGHT), Color(0.36, 0.3, 0.26))
 	draw_rect(RECT, Color(0.33, 0.47, 0.32))
-	# Placeholder checker pattern so movement is readable.
 	var tile := 16.0
 	for x in range(int(RECT.size.x / tile)):
-		for y in range(int(RECT.size.y / tile) + 1):
+		for y in range(int(RECT.size.y / tile)):
 			if (x + y) % 2 == 0:
-				var r := Rect2(RECT.position + Vector2(x, y) * tile, Vector2(tile, tile)).intersection(RECT)
-				draw_rect(r, Color(0.36, 0.51, 0.34))
-	draw_rect(RECT, Color(0.2, 0.28, 0.2), false, 2.0)
+				draw_rect(Rect2(RECT.position + Vector2(x, y) * tile, Vector2(tile, tile)), Color(0.36, 0.51, 0.34))
